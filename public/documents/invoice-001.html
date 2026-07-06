@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server Purchase Invoice</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding: 32px; }
+    .page { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(15,23,42,.1); }
+    .banner { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; padding: 32px 40px; }
+    .banner h1 { font-size: 26px; margin-bottom: 4px; }
+    .banner p { opacity: .85; font-size: 14px; }
+    .body { padding: 40px; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .meta label { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: .06em; }
+    .meta p { font-weight: 600; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+    th { text-align: left; padding: 12px; background: #f8fafc; color: #64748b; font-size: 11px; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 14px 12px; border-bottom: 1px solid #f1f5f9; }
+    .total-row td { font-weight: 700; font-size: 16px; border-top: 2px solid #e2e8f0; background: #f8fafc; }
+    .amount { text-align: right; }
+    .footer { padding: 20px 40px; background: #f8fafc; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="banner">
+      <h1>TAX INVOICE</h1>
+      <p>Invoice #INV-2024-001 · January 16, 2024</p>
+    </div>
+    <div class="body">
+      <div class="meta">
+        <div><label>Bill To</label><p>Public Institution<br/>IT Department, Nairobi</p></div>
+        <div><label>Vendor</label><p>Dell Technologies East Africa<br/>VAT: KE-VAT-8849201</p></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Description</th><th>Qty</th><th class="amount">Unit Price</th><th class="amount">Total</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dell PowerEdge R750 Server — 32GB RAM, 2×960GB SSD</td>
+            <td>1</td>
+            <td class="amount">KES 1,350,000</td>
+            <td class="amount">KES 1,350,000</td>
+          </tr>
+          <tr>
+            <td>ProSupport Plus 3-Year Warranty</td>
+            <td>1</td>
+            <td class="amount">KES 150,000</td>
+            <td class="amount">KES 150,000</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3">Total (incl. VAT 16%)</td>
+            <td class="amount">KES 1,500,000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:#64748b;">Payment terms: Net 30 · Asset tag: SRV-2024-001 · Linked asset: Dell PowerEdge Server</p>
+    </div>
+    <div class="footer">
+      <span>Document ID: doc-2</span>
+      <span>Status: Paid · Verified by AI OCR</span>
+    </div>
+  </div>
+</body>
+</html>

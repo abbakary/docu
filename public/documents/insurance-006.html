@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Insurance Policy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #ecfeff; color: #164e63; padding: 32px; }
+    .page { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 12px; border: 1px solid #a5f3fc; overflow: hidden; box-shadow: 0 8px 32px rgba(6,182,212,.15); }
+    .header { background: linear-gradient(135deg, #0891b2, #0e7490); color: #fff; padding: 36px 40px; }
+    .header h1 { font-size: 24px; margin-bottom: 6px; }
+    .expired { display: inline-block; background: #fef2f2; color: #dc2626; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-top: 12px; }
+    .content { padding: 36px 40px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 16px; }
+    .card label { font-size: 10px; text-transform: uppercase; color: #0e7490; letter-spacing: .08em; }
+    .card p { font-weight: 600; margin-top: 6px; color: #134e4a; }
+    .coverage { margin-top: 28px; padding: 20px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 14px; color: #92400e; }
+    .footer { padding: 20px 40px; background: #f0fdfa; font-size: 12px; color: #0e7490; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>Motor Vehicle Insurance Policy</h1>
+      <p>Policy No. INS-VEH-2023-006 · Jubilee Insurance Kenya</p>
+      <span class="expired">⚠ EXPIRED — June 20, 2024</span>
+    </div>
+    <div class="content">
+      <div class="grid">
+        <div class="card"><label>Insured Vehicle</label><p>Toyota Land Cruiser (VEH-2024-006)</p></div>
+        <div class="card"><label>Policy Holder</label><p>Public Institution — Operations</p></div>
+        <div class="card"><label>Effective Date</label><p>June 20, 2023</p></div>
+        <div class="card"><label>Expiry Date</label><p>June 20, 2024</p></div>
+        <div class="card"><label>Coverage Type</label><p>Comprehensive + Third Party</p></div>
+        <div class="card"><label>Sum Insured</label><p>KES 8,500,000</p></div>
+      </div>
+      <div class="coverage">
+        <strong>Coverage includes:</strong> collision damage, theft, fire, third-party liability up to KES 10M,
+        passenger liability, and roadside assistance within East Africa. Renewal required for continued compliance.
+      </div>
+    </div>
+    <div class="footer">
+      <span>Document ID: doc-3</span>
+      <span>Compliance alert: renewal overdue</span>
+    </div>
+  </div>
+</body>
+</html>

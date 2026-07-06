@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management System - Block Diagram</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #8b5cf6;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Asset Management System - Architecture Block Diagram</h1>
+    <div class="mermaid">
+graph TB
+    subgraph Frontend["Frontend Layer (Next.js)"]
+        App[Next.js App]
+        Store[Zustand State]
+        UI[shadcn/ui Components]
+        Maps[Leaflet GIS]
+        Charts[Recharts]
+    end
+    subgraph Backend["API & Services Layer"]
+        Auth[Auth/RBAC]
+        Assets[Asset Service]
+        Docs[Document Service]
+        AI[AI/ML Service]
+        Comp[Compliance Service]
+        Audit[Audit/Analytics]
+    end
+    subgraph Data["Data & Storage"]
+        DB[(PostgreSQL DB)]
+        Files[(File Storage)]
+    end
+    App --> Backend
+    Backend --> Data
+    classDef front fill:#60a5fa,stroke:#2563eb,color:#fff
+    classDef back fill:#a78bfa,stroke:#7c3aed,color:#fff
+    classDef data fill:#f59e0b,stroke:#d97706,color:#fff
+    class App,Store,UI,Maps,Charts front
+    class Auth,Assets,Docs,AI,Comp,Audit back
+    class DB,Files data
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                curve: 'basis',
+                htmlLabels: true
+            }
+        });
+    </script>
+</body>
+</html>

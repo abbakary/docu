@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management System - ER Diagram</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #3b82f6;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Asset Management System - ER Diagram</h1>
+    <div class="mermaid">
+erDiagram
+    USER ||--o{ ASSET : manages
+    USER ||--o{ DOCUMENT : uploads
+    USER ||--o{ TASK : "assigned to"
+    USER ||--o{ AUDIT_LOG : "performs action"
+    USER }|--|| DEPARTMENT : "belongs to"
+    DEPARTMENT ||--o{ ASSET : "owns"
+    ASSET ||--o{ DOCUMENT : "has attached"
+    ASSET ||--o{ ASSET_RELATIONSHIP : "has"
+    ASSET ||--o{ DEPENDENCY : involves
+    ASSET ||--o{ COMPLIANCE_CHECK : checked
+    ASSET_RELATIONSHIP }|--|| ASSET : "parent"
+    ASSET_RELATIONSHIP }|--|| ASSET : "child"
+    DEPENDENCY }|--|| ASSET : source
+    DEPENDENCY }|--|| ASSET : target
+    AI_MODEL ||--o{ AI_SUGGESTION : generates
+    AI_SUGGESTION }|--|| ASSET : for
+    USER {
+        string id PK
+        string email
+        string name
+        string role
+        string dept FK
+        boolean isActive
+    }
+    DEPARTMENT {
+        string id PK
+        string name
+        string code
+    }
+    ASSET {
+        string id PK
+        string name
+        string serial
+        string category
+        string status
+        float value
+        date purchaseDate
+    }
+    DOCUMENT {
+        string id PK
+        string assetId FK
+        string name
+        string type
+        date expiryDate
+    }
+    ASSET_RELATIONSHIP {
+        string id PK
+        string parentId FK
+        string childId FK
+        string type
+    }
+    DEPENDENCY {
+        string id PK
+        string sourceId FK
+        string targetId FK
+        string criticality
+    }
+    AI_MODEL {
+        string id PK
+        string name
+        string type
+    }
+    AI_SUGGESTION {
+        string id PK
+        string assetId FK
+        string type
+        string status
+        float confidence
+    }
+    TASK {
+        string id PK
+        string assigneeId FK
+        string title
+        string status
+        date dueDate
+    }
+    COMPLIANCE_CHECK {
+        string id PK
+        string assetId FK
+        string status
+        float score
+    }
+    AUDIT_LOG {
+        string id PK
+        string userId FK
+        string action
+        string entityType
+        datetime timestamp
+    }
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            er: {
+                useMaxWidth: true,
+                layoutDirection: 'LR',
+                minEntityWidth: 70,
+                entityPadding: 10
+            }
+        });
+    </script>
+</body>
+</html>
